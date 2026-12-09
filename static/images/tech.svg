@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 280" width="450" height="280">
+  <defs>
+    <pattern id="grid_tech" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#1E4E8C" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="450" height="280" fill="#E4ECFA"/>
+  <rect width="450" height="280" fill="url(#grid_tech)"/>
+  <circle cx="385" cy="48" r="70" fill="#1E4E8C" opacity="0.14"/>
+  <circle cx="58" cy="240" r="85" fill="#1E4E8C" opacity="0.12"/>
+  <rect x="165" y="95" width="120" height="135" rx="14" fill="#fff" stroke="#162033" stroke-width="4.5"/><rect x="180" y="112" width="90" height="90" rx="6" fill="#E4ECFA" stroke="#162033" stroke-width="3"/><path d="M210 158l14 14 26-30" fill="none" stroke="#2F855A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="24" y="42" font-family="Georgia, serif" font-weight="700" font-size="19" fill="#162033" letter-spacing="1">PIXELFIX LAB</text>
+  <text x="24" y="63" font-family="system-ui, sans-serif" font-weight="600" font-size="11" fill="#1E4E8C" letter-spacing="1.4">EXPRESS 90-MIN REPAIR</text>
+</svg>

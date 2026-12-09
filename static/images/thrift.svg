@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 280" width="450" height="280">
+  <defs>
+    <pattern id="grid_thrift" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#B7791F" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="450" height="280" fill="#FAF0DB"/>
+  <rect width="450" height="280" fill="url(#grid_thrift)"/>
+  <circle cx="385" cy="48" r="70" fill="#B7791F" opacity="0.14"/>
+  <circle cx="58" cy="240" r="85" fill="#B7791F" opacity="0.12"/>
+  <path d="M175 120l30-18h40l30 18-18 32-16-10v86h-32v-86l-16 10z" fill="#fff" stroke="#2D2212" stroke-width="4" stroke-linejoin="round"/><path d="M225 84v18" stroke="#2D2212" stroke-width="4" stroke-linecap="round"/>
+  <text x="24" y="42" font-family="Georgia, serif" font-weight="700" font-size="19" fill="#2D2212" letter-spacing="1">THREADUP</text>
+  <text x="24" y="63" font-family="system-ui, sans-serif" font-weight="600" font-size="11" fill="#B7791F" letter-spacing="1.4">CURATED VINTAGE & DENIM</text>
+</svg>

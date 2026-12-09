@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 280" width="450" height="280">
+  <defs>
+    <pattern id="grid_market" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#2C7A7B" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="450" height="280" fill="#E0F2F1"/>
+  <rect width="450" height="280" fill="url(#grid_market)"/>
+  <circle cx="385" cy="48" r="70" fill="#2C7A7B" opacity="0.14"/>
+  <circle cx="58" cy="240" r="85" fill="#2C7A7B" opacity="0.12"/>
+  <path d="M155 162h140c0 42-31 68-70 68s-70-26-70-68z" fill="#fff" stroke="#162929" stroke-width="4"/><circle cx="195" cy="150" r="18" fill="#48BB78" stroke="#162929" stroke-width="3"/><circle cx="228" cy="144" r="20" fill="#ECC94B" stroke="#162929" stroke-width="3"/><circle cx="258" cy="152" r="16" fill="#F56565" stroke="#162929" stroke-width="3"/>
+  <text x="24" y="42" font-family="Georgia, serif" font-weight="700" font-size="19" fill="#162929" letter-spacing="1">GREENBOWL DELI</text>
+  <text x="24" y="63" font-family="system-ui, sans-serif" font-weight="600" font-size="11" fill="#2C7A7B" letter-spacing="1.4">FRESH BOWLS & GROCER</text>
+</svg>

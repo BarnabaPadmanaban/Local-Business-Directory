@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Block &amp; Quad — Coimbatore Local Business Directory</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#discover" class="brand" id="brandHomeLink">
+        <span class="brand-mark" aria-hidden="true">B&amp;Q</span>
+        <span class="brand-text">
+          <strong>Block &amp; Quad</strong>
+          <small>Local Business Directory</small>
+        </span>
+      </a>
+
+      <!-- Search with Autocomplete -->
+      <div class="search-wrap" id="searchWrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search filter coffee, R.S. Puram, Peelamedu, laptop repair, student discounts..."
+          autocomplete="off"
+          aria-label="Search local businesses, categories, or events"
+        />
+        <button type="button" class="search-clear hidden" id="searchClearBtn" aria-label="Clear search">✕</button>
+        <div class="suggest-dropdown hidden" id="suggestDropdown" role="listbox"></div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-tab active" data-view="discover">Discover</button>
+        <button class="nav-tab" data-view="events">Events <span class="nav-badge" id="eventsNavBadge">0</span></button>
+        <button class="nav-tab" data-view="saved">Saved <span class="nav-badge" id="savedNavBadge">0</span></button>
+        <button class="nav-tab" data-view="dashboard" id="dashboardNavTab">Owner Portal</button>
+      </nav>
+
+      <!-- Location & Auth -->
+      <div class="topbar-actions">
+        <select id="originHubSelect" class="filter-select" aria-label="Select Coimbatore hub for distances">
+          <option value="psg">From PSG Tech (Peelamedu)</option>
+          <option value="gandhipuram">From Gandhipuram Central</option>
+          <option value="rspuram">From R.S. Puram</option>
+          <option value="racecourse">From Race Course Road</option>
+        </select>
+        <button class="loc-pill" id="locationToggleBtn" title="Use your live GPS location for distances">
+          <span class="loc-dot"></span>
+          <span id="locationLabel">My GPS</span>
+        </button>
+        <div id="authArea">
+          <button class="btn btn-primary btn-sm" id="openAuthBtn">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-shell">
+    <!-- ==================== DISCOVER VIEW ==================== -->
+    <section id="view-discover" class="view-section active">
+      <!-- Featured Spotlight Strip -->
+      <div class="spotlight-banner" id="spotlightBanner">
+        <div class="spotlight-header">
+          <div>
+            <span class="eyebrow">Coimbatore Spotlight · Campus &amp; Neighborhood Picks</span>
+            <h1>Discover trusted cafes, repair labs, bookstores &amp; student perks across Coimbatore.</h1>
+          </div>
+          <div class="spotlight-stats" id="heroStats"></div>
+        </div>
+        <div class="spotlight-carousel" id="spotlightCarousel"></div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="category-chips" id="categoryChips"></div>
+
+        <div class="filter-controls">
+          <div class="toggle-pills">
+            <button class="filter-pill" id="filterOpenNow" data-filter="open_now">
+              <span class="pulse-dot"></span> Open Now
+            </button>
+            <button class="filter-pill" id="filterLateNight" data-filter="late_night">🌙 Late-Night</button>
+            <button class="filter-pill" id="filterStudent" data-filter="student_discount">🎓 Student Discount</button>
+            <button class="filter-pill" id="filterVerified" data-filter="verified">✓ Verified</button>
+          </div>
+
+          <div class="select-group">
+            <div class="price-pills" id="pricePills" aria-label="Price filter">
+              <button class="price-btn" data-price="1">₹</button>
+              <button class="price-btn" data-price="2">₹₹</button>
+              <button class="price-btn" data-price="3">₹₹₹</button>
+            </div>
+
+            <select id="ratingFilter" class="filter-select" aria-label="Minimum rating">
+              <option value="">Rating: Any</option>
+              <option value="4.5">4.5★ &amp; up</option>
+              <option value="4.0">4.0★ &amp; up</option>
+              <option value="3.5">3.5★ &amp; up</option>
+            </select>
+
+            <select id="radiusFilter" class="filter-select" aria-label="Distance radius">
+              <option value="">Distance: Any</option>
+              <option value="1.0">Within 1 km</option>
+              <option value="3.0">Within 3 km</option>
+              <option value="5.0">Within 5 km</option>
+              <option value="10.0">Within 10 km</option>
+            </select>
+
+            <select id="sortSelect" class="filter-select" aria-label="Sort businesses">
+              <option value="featured">Sort: Featured</option>
+              <option value="distance">Sort: Nearest</option>
+              <option value="rating">Sort: Highest Rated</option>
+              <option value="reviews">Sort: Most Reviewed</option>
+              <option value="newest">Sort: Newest</option>
+            </select>
+
+            <button class="btn btn-ghost btn-sm" id="resetFiltersBtn">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile List / Map Switcher -->
+      <div class="mobile-view-toggle">
+        <button class="btn btn-outline btn-sm active" id="mobileListBtn">📋 List View</button>
+        <button class="btn btn-outline btn-sm" id="mobileMapBtn">🗺️ Interactive Map</button>
+      </div>
+
+      <!-- Split Directory & Interactive Map -->
+      <div class="discover-split" id="discoverSplit">
+        <div class="listings-pane" id="listingsPane">
+          <div class="results-meta">
+            <span id="resultsCountText">Loading local businesses...</span>
+            <span class="meta-hint" id="originHintText"></span>
+          </div>
+          <div class="business-grid" id="businessGrid"></div>
+        </div>
+
+        <aside class="map-pane" id="mapPane">
+          <div class="map-card">
+            <div class="map-toolbar">
+              <div class="map-title">
+                <strong>Coimbatore Interactive Map (Leaflet)</strong>
+                <small id="mapOriginReadout">Origin: PSG Tech (Peelamedu), Coimbatore</small>
+              </div>
+              <div class="map-controls">
+                <button class="map-ctrl-btn" id="mapZoomInBtn" title="Zoom in">+</button>
+                <button class="map-ctrl-btn" id="mapZoomOutBtn" title="Zoom out">−</button>
+                <button class="map-ctrl-btn" id="mapFitBtn" title="Fit all pins">⛶</button>
+                <button class="map-ctrl-btn" id="mapResetBtn" title="Center on origin">⌖</button>
+              </div>
+            </div>
+            <div class="map-viewport" id="mapViewport">
+              <div id="leafletMap" class="leaflet-map-box"></div>
+              <div class="map-legend">
+                <span><i class="legend-dot" style="background:#d95d39"></i>Food</span>
+                <span><i class="legend-dot" style="background:#2b6cb0"></i>Services</span>
+                <span><i class="legend-dot" style="background:#2f855a"></i>Retail</span>
+                <span><i class="legend-dot" style="background:#805ad5"></i>Fun</span>
+                <span><i class="legend-dot" style="background:#b7791f"></i>Study</span>
+              </div>
+            </div>
+            <div class="map-selected-card hidden" id="mapSelectedCard"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== EVENTS VIEW ==================== -->
+    <section id="view-events" class="view-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Community Calendar</span>
+          <h2>Local Events, Pop-Ups &amp; Student Nights</h2>
+          <p class="section-sub">Discover neighborhood markets, repair clinics, open mics, and midnight screenings hosted by local merchants.</p>
+        </div>
+        <div class="section-actions">
+          <select id="eventCategoryFilter" class="filter-select">
+            <option value="all">All Event Types</option>
+            <option value="food">Food &amp; Markets</option>
+            <option value="music">Music &amp; Film</option>
+            <option value="sale">Sales &amp; Swaps</option>
+            <option value="workshop">Workshops</option>
+            <option value="community">Community</option>
+          </select>
+          <button class="btn btn-primary hidden" id="openCreateEventBtn">+ Post Local Event</button>
+        </div>
+      </div>
+      <div class="events-grid" id="eventsGrid"></div>
+    </section>
+
+    <!-- ==================== SAVED VIEW ==================== -->
+    <section id="view-saved" class="view-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Personal Shortlist</span>
+          <h2>Your Saved Local Spots</h2>
+          <p class="section-sub">Bookmark go-to study cafes, late-night kitchens, and neighborhood repair shops for quick access.</p>
+        </div>
+      </div>
+      <div class="business-grid" id="savedGrid"></div>
+    </section>
+
+    <!-- ==================== OWNER / ADMIN DASHBOARD ==================== -->
+    <section id="view-dashboard" class="view-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Merchant &amp; Community Portal</span>
+          <h2 id="dashboardHeading">Business Owner &amp; Admin Dashboard</h2>
+          <p class="section-sub" id="dashboardSub">Manage your business profile, reply to customer reviews, publish student deals, and post community events.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-primary hidden" id="addBusinessBtn">+ Add Business Listing</button>
+        </div>
+      </div>
+      <div id="dashboardContent"></div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Business Detail Modal -->
+  <div class="modal-backdrop hidden" id="businessModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-xl" id="businessModal">
+      <button class="modal-close" id="closeBusinessModal" aria-label="Close modal">✕</button>
+      <div id="businessModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop hidden" id="authModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-md" id="authModal">
+      <button class="modal-close" id="closeAuthModal" aria-label="Close modal">✕</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-mode="login">Sign In</button>
+        <button class="auth-tab" data-auth-mode="register">Create Account</button>
+      </div>
+      <form id="authForm" class="stack-form">
+        <div id="registerFields" class="hidden stack-form">
+          <label>Full Name
+            <input type="text" id="authName" placeholder="e.g. Jordan Rivera" />
+          </label>
+          <label>Account Role
+            <select id="authRole">
+              <option value="student">Student / Neighbor (Reviews, Bookmarks, RSVPs)</option>
+              <option value="owner">Business Owner (Manage Listings, Deals &amp; Replies)</option>
+            </select>
+          </label>
+          <label>Campus or Neighborhood Affiliation
+            <input type="text" id="authAffiliation" placeholder="e.g. Oakridge Univ · Class of 2027" />
+          </label>
+        </div>
+        <label>Email
+          <input type="email" id="authEmail" required placeholder="you@campus.edu" />
+        </label>
+        <label>Password
+          <input type="password" id="authPassword" required placeholder="Minimum 6 characters" />
+        </label>
+        <div class="form-error hidden" id="authError"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Sign In</button>
+      </form>
+      <div class="demo-accounts">
+        <p class="demo-title">Quick Demo Sign-In (one click):</p>
+        <div class="demo-btns" id="demoAccountsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Business Form Modal (Create / Edit) -->
+  <div class="modal-backdrop hidden" id="bizFormModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <button class="modal-close" id="closeBizFormModal" aria-label="Close modal">✕</button>
+      <h3 id="bizFormTitle">Add Local Business</h3>
+      <form id="bizForm" class="grid-form">
+        <input type="hidden" id="bizEditId" />
+        <label>Business Name *
+          <input type="text" id="bizName" required />
+        </label>
+        <label>Category *
+          <select id="bizCategory" required>
+            <option value="food">Food &amp; Cafes</option>
+            <option value="services">Repair &amp; Services</option>
+            <option value="retail">Retail &amp; Books</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="study">Study &amp; Print</option>
+          </select>
+        </label>
+        <label>Subcategory
+          <input type="text" id="bizSubcategory" placeholder="e.g. Specialty Roastery &amp; Bakery" />
+        </label>
+        <label>Price Tier
+          <select id="bizPrice">
+            <option value="1">₹ (Budget-Friendly · Under ₹250)</option>
+            <option value="2">₹₹ (Moderate · ₹250–₹600)</option>
+            <option value="3">₹₹₹ (Premium · ₹600+)</option>
+          </select>
+        </label>
+        <label class="full-span">Description *
+          <textarea id="bizDescription" rows="3" required></textarea>
+        </label>
+        <label>Street Address *
+          <input type="text" id="bizAddress" required placeholder="e.g. 245/1 Race Course Road, Coimbatore 641018" />
+        </label>
+        <label>Neighborhood
+          <input type="text" id="bizNeighborhood" placeholder="e.g. R.S. Puram / Peelamedu" />
+        </label>
+        <label>Latitude
+          <input type="number" step="0.0001" id="bizLat" value="11.0168" />
+        </label>
+        <label>Longitude
+          <input type="number" step="0.0001" id="bizLng" value="76.9558" />
+        </label>
+        <label>Phone
+          <input type="text" id="bizPhone" placeholder="+91 422 254 0000" />
+        </label>
+        <label>Contact Email
+          <input type="email" id="bizEmail" placeholder="hello@shop.local" />
+        </label>
+        <label>Website URL
+          <input type="url" id="bizWebsite" placeholder="https://example.com" />
+        </label>
+        <label>Instagram Handle
+          <input type="text" id="bizInstagram" placeholder="@yourshop" />
+        </label>
+        <label>Weekday Open Time
+          <input type="time" id="bizOpenTime" value="09:00" />
+        </label>
+        <label>Weekday Close Time
+          <input type="time" id="bizCloseTime" value="22:00" />
+        </label>
+        <label class="checkbox-label full-span">
+          <input type="checkbox" id="bizStudentDiscount" />
+          Offers Student Discount
+        </label>
+        <label class="full-span">Student Discount Details
+          <input type="text" id="bizStudentText" placeholder="e.g. 15% off with valid Student ID" />
+        </label>
+        <label class="full-span">Tags (comma-separated)
+          <input type="text" id="bizTags" placeholder="Late-Night, Fast Wi-Fi, Vegan Options" />
+        </label>
+        <label class="full-span">Upload Cover Photo (optional)
+          <input type="file" id="bizCoverFile" accept="image/*" />
+        </label>
+        <div class="form-error full-span hidden" id="bizFormError"></div>
+        <div class="form-actions full-span">
+          <button type="button" class="btn btn-ghost" id="cancelBizFormBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Business</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Event Modal -->
+  <div class="modal-backdrop hidden" id="eventFormModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-md">
+      <button class="modal-close" id="closeEventFormModal" aria-label="Close modal">✕</button>
+      <h3>Post Community Event</h3>
+      <form id="eventForm" class="stack-form">
+        <label>Event Title *
+          <input type="text" id="evTitle" required placeholder="e.g. Late-Night Study Espresso &amp; Acoustic Set" />
+        </label>
+        <label>Category
+          <select id="evCategory">
+            <option value="community">Community</option>
+            <option value="food">Food &amp; Markets</option>
+            <option value="music">Music &amp; Film</option>
+            <option value="sale">Sales &amp; Swaps</option>
+            <option value="workshop">Workshop</option>
+          </select>
+        </label>
+        <label>Host Business (optional)
+          <select id="evBusinessId"></select>
+        </label>
+        <div class="two-col">
+          <label>Date *
+            <input type="date" id="evDate" required value="2026-12-14" />
+          </label>
+          <label>Start Time *
+            <input type="time" id="evStartTime" required value="18:00" />
+          </label>
+        </div>
+        <label>Venue / Location Name *
+          <input type="text" id="evLocation" required placeholder="Kettles &amp; Cram Patio" />
+        </label>
+        <label>Street Address
+          <input type="text" id="evAddress" placeholder="214 Telegraph Ave, Oakridge" />
+        </label>
+        <label>Student Perk (optional)
+          <input type="text" id="evPerk" placeholder="e.g. Free admission + 15% off drinks" />
+        </label>
+        <label>Description *
+          <textarea id="evDescription" rows="3" required></textarea>
+        </label>
+        <div class="form-error hidden" id="evFormError"></div>
+        <button type="submit" class="btn btn-primary btn-block">Publish Event</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/map.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 280" width="450" height="280">
+  <defs>
+    <pattern id="grid_ramen" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#C53030" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="450" height="280" fill="#FDE8E1"/>
+  <rect width="450" height="280" fill="url(#grid_ramen)"/>
+  <circle cx="385" cy="48" r="70" fill="#C53030" opacity="0.14"/>
+  <circle cx="58" cy="240" r="85" fill="#C53030" opacity="0.12"/>
+  <path d="M155 155h140c0 44-31 76-70 76s-70-32-70-76z" fill="#fff" stroke="#241918" stroke-width="4"/><ellipse cx="225" cy="155" rx="70" ry="14" fill="#F6AD55" stroke="#241918" stroke-width="4"/><circle cx="205" cy="152" r="11" fill="#fff" stroke="#241918" stroke-width="3"/><circle cx="205" cy="152" r="5" fill="#ED8936"/><path d="M250 112l60-25M255 122l65-16" stroke="#241918" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="24" y="42" font-family="Georgia, serif" font-weight="700" font-size="19" fill="#241918" letter-spacing="1">NOODLE ALLEY</text>
+  <text x="24" y="63" font-family="system-ui, sans-serif" font-weight="600" font-size="11" fill="#C53030" letter-spacing="1.4">18-HR BROTH · TIL 1 AM</text>
+</svg>
